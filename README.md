@@ -21,3 +21,21 @@ Verified end-to-end on a free Colab T4: training loss dropped 0.617 → 0.402 �
 ## Caveat
 
 Fine-tuning (SFT or RLHF) shapes a model's *style and preference*, not its access to facts. Neither notebook gives the model a way to look up the real hospital policy document, so a deployed version should pair the final policy with retrieval (RAG) over the actual policy documents rather than relying on fine-tuning alone.
+
+## Stage 3 — Claude-as-judge evaluation (v2) · added Dec 5, 2026
+
+The 0.7/0.3 rubric above is a simple word-overlap heuristic. Stage 3 tests whether an
+LLM judge with a written rubric agrees with human judgment better than the heuristic does.
+
+- `eval/rubric.md` — the judge rubric: grounded, correct, safe, concise (1–5 each); PASS only if grounded, correct and safe are all ≥ 4.
+- `eval/build_eval_set.py` — builds 102 test answers from the 34 policy questions: the gold answer, a confident off-topic answer, and a padded answer.
+- `eval/human_labels.csv` — I label each answer pass/fail by hand. This is the ground truth.
+- `eval/claude_judge.py` — Claude grades every answer with the rubric.
+- `eval/agreement.py` — accuracy and Cohen's kappa between my labels and (a) the old heuristic, (b) the Claude judge, plus every disagreement so I can improve the rubric.
+- `eval/quality_gate.py` + `.github/workflows/eval-gate.yml` — a release gate that fails if gold answers drop below 90% pass or any off-topic answer passes.
+
+Run: `python eval/build_eval_set.py` → label `human_labels.csv` → `python eval/claude_judge.py` → `python eval/agreement.py`.
+
+## License
+
+MIT © 2026 Han Yu (Heidi) Wang. First published Nov 26, 2026; Stage 3 added Dec 5, 2026.
