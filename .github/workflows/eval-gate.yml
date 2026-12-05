@@ -1,0 +1,13 @@
+# Quality gate · Han Yu (Heidi) Wang · Dec 5, 2026 · MIT License
+name: eval-quality-gate
+on: [push, pull_request]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python eval/build_eval_set.py
+      - run: python eval/quality_gate.py
