@@ -36,6 +36,24 @@ LLM judge with a written rubric agrees with human judgment better than the heuri
 
 Run: `python eval/build_eval_set.py` → label `human_labels.csv` → `python eval/claude_judge.py` → `python eval/agreement.py`.
 
+## References / 參考資料
+
+This project fine-tunes an existing open model with existing open-source tools. Thank you to everyone listed here.
+本專案使用現有的開源模型與工具進行微調。感謝以下每一位作者與團隊。
+
+- **Base model:** Qwen Team, Alibaba Cloud (2024). *Qwen2.5* (`Qwen/Qwen2.5-0.5B-Instruct`). https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
+- **LoRA:** Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang and Weizhu Chen (2022). *LoRA: Low-Rank Adaptation of Large Language Models.* ICLR. https://arxiv.org/abs/2106.09685
+- **DPO:** Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning and Chelsea Finn (2023). *Direct Preference Optimization: Your Language Model is Secretly a Reward Model.* NeurIPS. https://arxiv.org/abs/2305.18290
+- **Libraries:** Hugging Face Transformers (Thomas Wolf et al., 2020, https://github.com/huggingface/transformers), PEFT (https://github.com/huggingface/peft) and TRL (https://github.com/huggingface/trl), all by Hugging Face.
+- **Judge model:** Claude, by Anthropic.
+- **Agreement statistic:** Jacob Cohen (1960). *A coefficient of agreement for nominal scales.* Educational and Psychological Measurement, 20(1), 37–46.
+- **Guidance used to write the Q&A pairs:** U.S. Centers for Disease Control and Prevention (CDC), including STEADI fall prevention and sepsis materials, and the World Health Organization (WHO) hand hygiene guidance.
+
+## Acknowledgements / 致謝
+
+Built by Han Yu (Heidi) Wang in partnership with Claude (Anthropic).
+由王涵宇與 Claude（Anthropic）共同打造。
+
 ## License
 
 MIT © 2026 Han Yu (Heidi) Wang. First published Nov 26, 2026; Stage 3 added Dec 5, 2026.
